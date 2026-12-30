@@ -1,0 +1,47 @@
+<ion-content class="coffee-background" [fullscreen]="true">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">
+      <ion-img src="/assets/ShopLogo.png" alt="Zephyr Café Logo"></ion-img>
+    </div>
+    <h1 class="header-title">Zephyr Café</h1>
+    <ion-button class="profile-button" fill="clear" (click)="goToProfile()" aria-label="View profile">
+      <ion-icon name="person-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- SUCCESS CONTENT -->
+  <div class="success-container">
+    <div class="coffee-steam">
+      <span class="steam-layer"></span>
+      <span class="steam-layer"></span>
+      <span class="steam-layer"></span>
+    </div>
+    <div class="success-animation">
+      <ion-icon name="checkmark-circle" class="success-icon"></ion-icon>
+      <div class="coffee-particles">
+        <span class="coffee-bean"></span>
+        <span class="coffee-bean"></span>
+        <span class="coffee-bean"></span>
+        <span class="coffee-bean"></span>
+      </div>
+    </div>
+    <h1 class="success-title">Payment Successful!</h1>
+    <p class="success-message">Thank you for your order at Zephyr Café! Your delicious items are being prepared. Your order will be confirmed soon.</p>
+    <div class="order-summary">
+      <p class="summary-text"><strong>Order placed:</strong> {{ orderDate | date:'short' }}</p>
+      <p class="summary-text"><strong>Estimated delivery:</strong> {{ estimatedDelivery }}</p>
+    </div>
+    <div class="action-buttons">
+      <ion-button expand="block" fill="outline" class="home-button" (click)="goToHome()" aria-label="Back to Menu">
+        Back to Menu
+      </ion-button>
+      <ion-button expand="block" fill="outline" class="order-button" (click)="goToOrdersHistory()" aria-label="View Order History">
+        View Order History
+      </ion-button>
+      <ion-button expand="block" fill="outline" class="share-button" (click)="shareOrder()" aria-label="Share Order">
+        Share Order
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

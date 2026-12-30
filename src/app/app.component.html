@@ -1,0 +1,85 @@
+<ion-app>
+  <ion-menu menuId="main-menu" contentId="main">
+    <ion-content>
+      <div class="menu-header-bg">
+        <img src="https://elements-resized.envatousercontent.com/elements-cover-images/c14bdf20-c6cb-4ca0-a125-5a2701b715dd?w=433&cf_fit=scale-down&q=85&format=auto&s=9e1fd66d4bd932969eb79a26bbd96074aa5841b08dcc73ec8df21a7923ceb5ee" alt="Background">
+      </div>
+      <div class="header-content">
+          <img src="/assets/ShopLogo.png" alt="Logo" />
+          <ion-label>
+            <h2></h2>
+            <p></p>
+          </ion-label>
+        </div>
+ 
+        <ion-list class="menu-items" lines="none">
+          <ion-item (click)="goToHomePage()">
+            <ion-icon name="home-outline"></ion-icon>Home
+          </ion-item>
+          <ion-item (click)="goToProfile()">
+            <ion-icon name="person-outline"></ion-icon>Profile
+          </ion-item>
+          <ion-item (click)="goToFavoritePage()">
+            <ion-icon name="heart-circle-outline"></ion-icon>Favorite
+          </ion-item>
+          <ion-item (click)="goToCart()">
+            <ion-icon name="cart-outline"></ion-icon>Cart
+          </ion-item>
+          <ion-item (click)="goToTransactionHistoryPage()">
+            <ion-icon name="card-outline"></ion-icon>Transaction Histories
+          </ion-item>
+          <ion-item (click)="logout()">
+            <ion-icon name="exit-outline"></ion-icon>Sign out
+          </ion-item>
+        </ion-list>
+    </ion-content>
+  </ion-menu>
+  <ion-router-outlet id="main"></ion-router-outlet>
+</ion-app>
+
+
+
+ <!-- <ion-app>
+  <ion-menu menuId="main-menu" contentId="main">
+    <ion-content>
+      <div class="menu-header-bg">
+        <img src="https://elements-resized.envatousercontent.com/elements-cover-images/c14bdf20-c6cb-4ca0-a125-5a2701b715dd?w=433&cf_fit=scale-down&q=85&format=auto&s=9e1fd66d4bd932969eb79a26bbd96074aa5841b08dcc73ec8df21a7923ceb5ee" alt="Background">
+      </div>
+      <div class="header-content">
+        <img src="/assets/ShopLogo.png" alt="Logo" />
+        <ion-label>
+          <h2>Shop Name</h2>
+          <p>Welcome Back!</p>
+        </ion-label>
+      </div>
+      
+      <ion-list class="menu-items" lines="none">
+        <ion-item button routerLink="/tabs/HomePage" routerLinkActive="active-item" (click)="navigateTo('HomePage')">
+          <ion-icon name="home-outline" slot="start"></ion-icon>
+          <ion-label>Home</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/tabs/Profile" routerLinkActive="active-item" (click)="navigateTo('Profile')">
+          <ion-icon name="person-outline" slot="start"></ion-icon>
+          <ion-label>Profile</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/tabs/Fav" routerLinkActive="active-item" (click)="navigateTo('Fav')">
+          <ion-icon name="heart-circle-outline" slot="start"></ion-icon>
+          <ion-label>Favorite</ion-label>
+        </ion-item>
+        <ion-item button routerLink="/tabs/CartPage" routerLinkActive="active-item" (click)="navigateTo('CartPage')">
+          <ion-icon name="cart-outline" slot="start"></ion-icon>
+          <ion-label>Cart <ion-badge *ngIf="cartItemCount > 0">{{cartItemCount}}</ion-badge></ion-label>
+        </ion-item>
+        <ion-item (click)="navigateTo('TransactionHistory')">
+          <ion-icon name="card-outline" slot="start"></ion-icon>
+          <ion-label>Transaction History</ion-label>
+        </ion-item>
+        <ion-item button (click)="logout()">
+          <ion-icon name="exit-outline" slot="start"></ion-icon>
+          <ion-label>Sign Out</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+  <ion-router-outlet id="main"></ion-router-outlet>
+</ion-app> -->

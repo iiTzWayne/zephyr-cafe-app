@@ -1,0 +1,55 @@
+<!-- <ion-tabs>
+  <ion-tab-bar slot="bottom" class="custom-tab-bar">
+    <ion-tab-button tab="HomePage" [attr.aria-label]="'Go to homepage'">
+      <ion-img src="/assets/icon/HomeIcon.png" class="tab-icon" alt="Home"></ion-img>
+    </ion-tab-button>
+
+    <ion-tab-button tab="Fav" [attr.aria-label]="'Go to favorites'">
+      <ion-img src="/assets/icon/LikeIcon.png" class="tab-icon" alt="Favorites"></ion-img>
+    </ion-tab-button>
+
+    <ion-tab-button tab="CartPage" [attr.aria-label]="'Go to cart'">
+      <ion-img src="/assets/icon/CoffeeBag.png" class="tab-icon" alt="Cart"></ion-img>
+      <ion-badge *ngIf="cartItemCount > 0" class="tab-badge">{{ cartItemCount }}</ion-badge>
+    </ion-tab-button>
+
+    <ion-tab-button tab="TransactionHistory" [attr.aria-label]="'Go to transaction history'">
+      <ion-img src="/assets/icon/HistoryIcon.png" class="tab-icon" alt="Transaction History"></ion-img>
+    </ion-tab-button>
+
+    <ion-tab-button tab="Logout" [attr.aria-label]="'Log out'" (click)="logout()">
+      <ion-img src="/assets/icon/LogoutIcon.png" class="tab-icon" alt="Logout"></ion-img>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs> -->
+
+
+<ion-tabs>
+  <ion-tab-bar slot="bottom" class="custom-tab-bar" role="navigation" aria-label="Main navigation">
+    <ion-tab-button tab="HomePage" [attr.aria-label]="'Go to homepage'" class="tab-button">
+      <ion-icon name="home-outline" class="tab-icon"></ion-icon>
+      <ion-label>Home</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="Fav" [attr.aria-label]="'Go to favorites'" class="tab-button">
+      <ion-icon name="heart-outline" class="tab-icon"></ion-icon>
+      <ion-label>Favorites</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="CartPage" [attr.aria-label]="'Go to cart'" class="tab-button">
+      <ion-icon name="cart-outline" class="tab-icon"></ion-icon>
+      <ion-label>Cart</ion-label>
+      <ion-badge *ngIf="cartItemCount > 0" class="tab-badge" aria-live="polite">{{ cartItemCount }}</ion-badge>
+    </ion-tab-button>
+
+    <ion-tab-button tab="TransactionHistory" [attr.aria-label]="'Go to transaction history'" class="tab-button">
+      <ion-icon name="time-outline" class="tab-icon"></ion-icon>
+      <ion-label>History</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="Logout" [attr.aria-label]="'Log out'" (click)="logout()" class="tab-button">
+      <ion-icon name="log-out-outline" class="tab-icon"></ion-icon>
+      <ion-label>Logout</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

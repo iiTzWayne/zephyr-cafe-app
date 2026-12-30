@@ -1,0 +1,169 @@
+<ion-content class="coffee-background" [fullscreen]="true">
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar">
+    <div class="progress-step completed">Cart</div>
+    <div class="progress-step completed">Delivery</div>
+    <div class="progress-step active">Payment</div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <ion-button class="back-button" fill="clear" (click)="goBack()" aria-label="Go back">
+      <ion-icon name="arrow-back-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+    <h1 class="header-title">Payment</h1>
+    <ion-button class="profile-button" fill="clear" (click)="goToProfile()" aria-label="View profile">
+      <ion-icon name="person-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- SECURE BADGE -->
+  <div class="secure-badge">
+    <ion-icon name="lock-closed-outline"></ion-icon>
+    <span>Secure Payment · Protected by SSL & Stripe</span>
+    <!-- <img src="/assets/stripe-logo.png" alt="Stripe" class="gateway-logo" /> -->
+  </div>
+
+  <!-- CART SUMMARY -->
+  <h2 class="section-title">Order Summary</h2>
+  <div class="cart-summary">
+    <div *ngFor="let item of cartItems" class="summary-item" [attr.aria-label]="'Order item: ' + item.ProductName">
+      <img [src]="item.ProductImage" alt="{{item.ProductName}}" class="item-image" loading="lazy">
+      <div class="item-info">
+        <h3>{{ item.ProductName }}</h3>
+        <p>Quantity: {{ item.ProductQuantity }}</p>
+        <p>Price: RM {{ item.ProductPrice | number:'1.2-2' }}</p>
+      </div>
+      <span class="item-subtotal">RM {{ item.ProductPrice * item.ProductQuantity | number:'1.2-2' }}</span>
+    </div>
+    <!-- PROMO CODE -->
+    <div class="promo-section">
+      <ion-item class="form-item" [class.invalid]="formErrors.promoCode">
+        <ion-label position="stacked">Promo Code</ion-label>
+        <ion-input [(ngModel)]="promoCode" placeholder="Enter code" aria-label="Promo code" (ionInput)="validatePromoCode()"></ion-input>
+      </ion-item>
+      <ion-button fill="outline" class="apply-promo" (click)="applyPromo()" [disabled]="!promoCode || formErrors.promoCode">Apply</ion-button>
+    </div>
+    <ion-text color="danger" *ngIf="formErrors.promoCode" class="error-text">{{ formErrors.promoCode }}</ion-text>
+    <div class="total-row">
+      <h3>Total</h3>
+      <span class="total-amount">RM {{ getDiscountedTotal() | number:'1.2-2' }}</span>
+    </div>
+  </div>
+
+  <!-- PAYMENT METHOD -->
+  <h2 class="section-title">Payment Method</h2>
+  <ion-list class="payment-methods">
+    <ion-radio-group [(ngModel)]="selectedPaymentMethod" (ionChange)="validateForm()" aria-label="Select payment method">
+      <ion-item button class="payment-item" [class.selected]="selectedPaymentMethod === 'credit'">
+        <ion-icon name="card-outline" slot="start"></ion-icon>
+        <ion-label>Credit Card</ion-label>
+        <ion-radio slot="end" value="credit"></ion-radio>
+      </ion-item>
+      <ion-item button class="payment-item" [class.selected]="selectedPaymentMethod === 'debit'">
+        <ion-icon name="card-outline" slot="start"></ion-icon>
+        <ion-label>Debit Card</ion-label>
+        <ion-radio slot="end" value="debit"></ion-radio>
+      </ion-item>
+      <ion-item button class="payment-item" [class.selected]="selectedPaymentMethod === 'applepay'">
+        <ion-icon name="wallet-outline" slot="start"></ion-icon>
+        <ion-label>Apple Pay</ion-label>
+        <ion-radio slot="end" value="applepay"></ion-radio>
+      </ion-item>
+      <ion-item button class="payment-item" [class.selected]="selectedPaymentMethod === 'googlepay'">
+        <ion-icon name="wallet-outline" slot="start"></ion-icon>
+        <ion-label>Google Pay</ion-label>
+        <ion-radio slot="end" value="googlepay"></ion-radio>
+      </ion-item>
+      <ion-item button class="payment-item" [class.selected]="selectedPaymentMethod === 'banking'">
+        <ion-icon name="laptop-outline" slot="start"></ion-icon>
+        <ion-label>Online Banking</ion-label>
+        <ion-radio slot="end" value="banking"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+    <ion-text color="danger" *ngIf="formErrors.paymentMethod" class="error-text">{{ formErrors.paymentMethod }}</ion-text>
+  </ion-list>
+
+  <!-- For Wallets: Add a note -->
+  <div class="wallet-message" *ngIf="['applepay', 'googlepay'].includes(selectedPaymentMethod)">
+    You'll be redirected to your wallet for secure payment.
+  </div>
+
+  <!-- PAYMENT FORM (Hidden for Wallet Methods) -->
+  <div class="payment-form" *ngIf="['credit', 'debit', 'banking'].includes(selectedPaymentMethod)">
+    <!-- 3D Card Preview -->
+    <div class="card-preview" [class.flipped]="isCvvFocused">
+      <div class="card-front">
+        <!-- <img [src]="getCardTypeIcon()" alt="Card Type" class="card-type-icon" /> -->
+        <span class="card-number-preview">{{ formattedCardNumber || '**** **** **** ****' }}</span>
+        <span class="card-name-preview">{{ cardDetails.cardholderName || 'CARDHOLDER NAME' }}</span>
+        <span class="card-expiry-preview">{{ cardDetails.expiryDate || 'MM/YY' }}</span>
+      </div>
+      <div class="card-back">
+        <div class="magnetic-strip"></div>
+        <span class="cvv-preview">{{ cardDetails.cvv || '***' }}</span>
+        <ion-icon name="help-circle-outline" (click)="showCvvTooltip()" class="cvv-help"></ion-icon>
+      </div>
+    </div>
+
+    <ion-item [class.invalid]="formErrors.cardNumber" class="form-item">
+      <ion-label position="stacked">Card Number</ion-label>
+      <ion-input [(ngModel)]="cardDetails.cardNumber" type="text" inputmode="numeric" pattern="[0-9\s]*"
+                 autocomplete="cc-number" autocorrect="off" spellcheck="false" placeholder="1234 5678 9012 3456"
+                 (ionInput)="formatCardNumber()" (ionChange)="validateForm()" aria-label="Card number" maxlength="19"></ion-input>
+      <ion-icon name="card-outline" slot="start" class="input-icon"></ion-icon>
+    </ion-item>
+    <ion-text color="danger" *ngIf="formErrors.cardNumber" class="error-text">{{ formErrors.cardNumber }}</ion-text>
+
+    <div class="form-row">
+      <ion-item [class.invalid]="formErrors.expiryDate" class="form-item">
+        <ion-label position="stacked">Expiry Date (MM/YY)</ion-label>
+        <ion-input [(ngModel)]="cardDetails.expiryDate" type="text" inputmode="numeric" pattern="[0-9/]*"
+                   autocomplete="cc-exp" autocorrect="off" spellcheck="false" placeholder="MM/YY"
+                   (ionInput)="formatExpiryDate()" (ionChange)="validateForm()" aria-label="Expiry date" maxlength="5"></ion-input>
+        <ion-icon name="calendar-outline" slot="start" class="input-icon"></ion-icon>
+      </ion-item>
+      <ion-item [class.invalid]="formErrors.cvv" class="form-item">
+        <ion-label position="stacked">CVV</ion-label>
+        <ion-input [(ngModel)]="cardDetails.cvv" type="password" inputmode="numeric" pattern="[0-9]*"
+                   autocomplete="cc-csc" autocorrect="off" spellcheck="false" placeholder="123"
+                   (ionChange)="validateForm()" aria-label="CVV code" maxlength="3" (ionFocus)="onFocus('cvv')" (ionBlur)="onBlur('cvv')"></ion-input>
+        <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+      </ion-item>
+    </div>
+    <ion-text color="danger" *ngIf="formErrors.expiryDate" class="error-text">{{ formErrors.expiryDate }}</ion-text>
+    <ion-text color="danger" *ngIf="formErrors.cvv" class="error-text">{{ formErrors.cvv }}</ion-text>
+
+    <ion-item [class.invalid]="formErrors.cardholderName" class="form-item">
+      <ion-label position="stacked">Cardholder Name</ion-label>
+      <ion-input [(ngModel)]="cardDetails.cardholderName" type="text" autocomplete="cc-name" autocorrect="off" spellcheck="false"
+                 placeholder="John Doe" (ionChange)="validateForm()" aria-label="Cardholder name"></ion-input>
+      <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+    </ion-item>
+    <ion-text color="danger" *ngIf="formErrors.cardholderName" class="error-text">{{ formErrors.cardholderName }}</ion-text>
+
+    <!-- PERSONALIZATION OPTIONS -->
+    <ion-item lines="none" class="checkbox-item">
+      <ion-checkbox [(ngModel)]="saveCard" slot="start" aria-label="Save card for future use"></ion-checkbox>
+      <ion-label>Save card for future use</ion-label>
+    </ion-item>
+    <ion-item lines="none" class="checkbox-item">
+      <ion-checkbox [(ngModel)]="useBiometrics" slot="start" aria-label="Use biometrics for payments"></ion-checkbox>
+      <ion-label>Use Face ID / Fingerprint for payments</ion-label>
+    </ion-item>
+  </div>
+
+  <!-- TERMS CHECKBOX -->
+  <ion-item lines="none" class="terms-checkbox" [class.invalid]="formErrors.terms">
+    <ion-checkbox [(ngModel)]="acceptTerms" slot="start" (ionChange)="validateForm()" aria-label="Accept terms"></ion-checkbox>
+    <ion-label>I accept the <a href="#" (click)="viewTerms($event)">terms and conditions</a></ion-label>
+  </ion-item>
+  <ion-text color="danger" *ngIf="formErrors.terms" class="error-text">{{ formErrors.terms }}</ion-text>
+
+  <!-- CONFIRM BUTTON -->
+  <ion-button expand="block" class="confirm-button" (click)="confirmPayment()"
+              [disabled]="!isFormValid || isProcessing" aria-label="Confirm Payment">
+    <ion-spinner *ngIf="isProcessing" name="crescent" aria-hidden="true"></ion-spinner>
+    <span *ngIf="!isProcessing">Pay RM {{ getDiscountedTotal() | number:'1.2-2' }}</span>
+  </ion-button>
+</ion-content>

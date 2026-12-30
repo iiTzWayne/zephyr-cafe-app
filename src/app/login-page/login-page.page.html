@@ -1,0 +1,88 @@
+<ion-content [fullscreen]="true" class="coffee-background">
+  <!-- Main container -->
+  <div class="login-container">
+    <!-- Header -->
+    <div class="header">
+      <img src="/assets/ShopLogo.png" alt="Coffee Express Logo" class="logo" aria-hidden="true">
+      <h1 class="app-title">Zephyr Café</h1>
+      <p class="subtitle">Brewed to perfection, delivered to you!</p>
+    </div>
+
+    <!-- Login form -->
+    <form #loginForm="ngForm" (ngSubmit)="login(loginForm)" role="form" aria-labelledby="login-title">
+      <h2 id="login-title" class="form-title">Welcome Back</h2>
+
+      <!-- Username input -->
+      <ion-item lines="none" class="input-item" [class.error]="usernameInvalid">
+        <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+        <ion-label position="floating" for="username-input">Username</ion-label>
+        <ion-input
+          id="username-input"
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          required
+          (ionInput)="validateUsername()"
+          autocomplete="username"
+          aria-describedby="username-error"
+          aria-label="Enter your username"
+          (keyup.enter)="focusPassword()">
+        </ion-input>
+        <ion-text color="danger" *ngIf="usernameInvalid" id="username-error" class="error-message">
+          Username must be at least 4 characters
+        </ion-text>
+      </ion-item>
+
+      <!-- Password input -->
+      <ion-item lines="none" class="input-item" [class.error]="passwordInvalid">
+        <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+        <ion-label position="floating" for="password-input">Password</ion-label>
+        <ion-input
+          id="password-input"
+          #passwordInput
+          [type]="showPassword ? 'text' : 'password'"
+          [(ngModel)]="password"
+          name="password"
+          required
+          minlength="6"
+          (ionInput)="validatePassword()"
+          autocomplete="current-password"
+          aria-describedby="password-error"
+          aria-label="Enter your password"
+          (keyup.enter)="loginForm.valid && login(loginForm)">
+          <ion-icon
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            slot="end"
+            (click)="togglePasswordVisibility()"
+            class="password-toggle"
+            role="button"
+            tabindex="0"
+            aria-label="Toggle password visibility"
+            (keyup.enter)="togglePasswordVisibility()">
+          </ion-icon>
+        </ion-input>
+        <ion-text color="danger" *ngIf="passwordInvalid" id="password-error" class="error-message">
+          Password must be at least 6 characters
+        </ion-text>
+      </ion-item>
+
+      <!-- Login button -->
+      <ion-button
+        expand="block"
+        type="submit"
+        [disabled]="!loginForm.valid || isLoading"
+        class="login-btn"
+        [class.loading]="isLoading"
+        aria-label="Sign in to Coffee Express">
+        <ion-spinner *ngIf="isLoading" name="crescent" aria-hidden="true"></ion-spinner>
+        <span *ngIf="!isLoading">Sign In</span>
+      </ion-button>
+
+      <!-- Error message -->
+      <ion-text color="danger" *ngIf="loginError" class="error-message login-error">
+        {{ loginError }}
+        <ion-button fill="clear" (click)="clearError()" slot="end" color="danger" size="small" aria-label="Dismiss error">Dismiss</ion-button>
+      </ion-text>
+    </form>
+  </div>
+</ion-content>

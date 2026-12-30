@@ -1,0 +1,84 @@
+<ion-content class="coffee-background" [fullscreen]="true">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">
+      <ion-img src="/assets/ShopLogo.png" alt="Zephyr Café Logo" (click)="goToHome()"></ion-img>
+    </div>
+    <h1 class="header-title">Your Favorites</h1>
+    <ion-button class="profile-button" fill="clear" (click)="goToProfile()" aria-label="View profile">
+      <ion-icon name="person-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- FILTER/SORT BAR -->
+  <div class="filter-bar">
+    <ion-segment value="all" (ionChange)="filterFavorites($event)" aria-label="Filter favorites">
+      <ion-segment-button value="all" aria-label="Show all favorites">
+        <ion-label>All</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="coffee" aria-label="Show coffee favorites">
+        <ion-label>Coffee</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pastries" aria-label="Show pastries favorites">
+        <ion-label>Pastries</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="pasta" aria-label="Show pasta favorites">
+        <ion-label>Pasta</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+    <ion-select interface="popover" placeholder="Sort By" (ionChange)="sortFavorites($event)" aria-label="Sort favorites">
+      <ion-select-option value="name-asc">Name (A-Z)</ion-select-option>
+      <ion-select-option value="name-desc">Name (Z-A)</ion-select-option>
+      <ion-select-option value="price-asc">Price (Low to High)</ion-select-option>
+      <ion-select-option value="price-desc">Price (High to Low)</ion-select-option>
+    </ion-select>
+  </div>
+
+  <!-- FAVORITES LIST -->
+  <div class="favorites-container">
+    <h2 class="section-title">Your Favorite Items</h2>
+    <ion-text *ngIf="filteredFavoriteItems.length === 0" class="empty-state">
+      <ion-icon name="heart-outline" class="empty-icon"></ion-icon>
+      <p>No favorites yet. Add some delicious items from our menu!</p>
+      <ion-button fill="solid" class="explore-btn" (click)="goToHome()" aria-label="Go to menu">
+        Explore Menu
+      </ion-button>
+    </ion-text>
+
+    <div class="product-grid">
+      <div *ngFor="let item of filteredFavoriteItems" (click)="ProductDetails(item.Id)"
+           class="product-card" 
+           [attr.aria-label]="'View details for ' + item.ProductName">
+        <div class="product-image-wrap" [style.background]="item.BackgroundColor">
+          <img [src]="item.ProductImage || '/assets/placeholder.png'" 
+               [alt]="item.ProductName" 
+               class="circle-image"
+               loading="lazy">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">{{ item.ProductName }}</h3>
+          <p class="product-desc">{{ item.ProductDescription | slice:0:50 }}...</p>
+          <div class="product-meta">
+            <span class="price">RM {{ item.ProductPrice | number:'1.2-2' }}</span>
+            <div class="action-buttons">
+              <ion-button fill="clear" 
+                          class="fav-btn" 
+                          [attr.aria-label]="item.IsFav ? 'Remove ' + item.ProductName + ' from favorites' : 'Add ' + item.ProductName + ' to favorites'"
+                          (click)="toggleFavorite(item.Id); $event.stopPropagation()">
+                <ion-icon name="{{ item.IsFav ? 'heart' : 'heart-outline' }}" slot="icon-only"></ion-icon>
+              </ion-button>
+             
+              <ion-button fill="clear" 
+                          class="quick-add-btn" 
+                          *ngIf="!item.inCart"
+                          [attr.aria-label]="'Add ' + item.ProductName + ' to cart'"
+                          (click)="quickAddToCart(item.Id); $event.stopPropagation()">
+                <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

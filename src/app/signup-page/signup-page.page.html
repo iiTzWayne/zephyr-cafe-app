@@ -1,0 +1,150 @@
+<!-- <ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>SignupPage</ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content [fullscreen]="true">
+  <!-- Coffee-colored top section -->
+  <div class="CoffeeArea">
+    <div class="coffee-icon">
+       <img src="/assets/ShopLogo.png" >
+    </div>
+    <h1 class="app-title">Coffee Express</h1>
+    <p class="subtitle">Join us for your daily brew!</p>
+  </div>
+
+  <!-- White bottom section with signup form -->
+  <div class="WhiteArea">
+    <h2>Sign Up</h2>
+    <form #signupForm="ngForm" (ngSubmit)="signup(signupForm)">
+      <ion-item lines="full" class="input-item" [class.error]="usernameInvalid">
+        <ion-label position="floating">Username</ion-label>
+        <ion-input 
+          type="text" 
+          [(ngModel)]="username" 
+          name="username" 
+          required 
+          pattern="[a-zA-Z0-9]+" 
+          (ionInput)="validateUsername()"
+          autocomplete="username"
+          aria-describedby="username-error"
+          aria-label="Enter your username">
+        </ion-input>
+        <ion-text color="danger" *ngIf="usernameInvalid" id="username-error" class="error-message">
+          Username must be at least 3 characters, letters and numbers only
+        </ion-text>
+      </ion-item>
+
+      <ion-item lines="full" class="input-item" [class.error]="emailInvalid">
+        <ion-label position="floating">Email</ion-label>
+        <ion-input 
+          type="email" 
+          [(ngModel)]="email" 
+          name="email" 
+          required 
+          email 
+          (ionInput)="validateEmail()"
+          autocomplete="email"
+          aria-describedby="email-error"
+          aria-label="Enter your email">
+        </ion-input>
+        <ion-text color="danger" *ngIf="emailInvalid" id="email-error" class="error-message">
+          Please enter a valid email
+        </ion-text>
+      </ion-item>
+
+      <ion-item lines="full" class="input-item" [class.error]="phoneInvalid">
+        <ion-label position="floating">Phone Number</ion-label>
+        <ion-input 
+          type="tel" 
+          [(ngModel)]="phoneNumber" 
+          name="phoneNumber" 
+          required 
+          pattern="[0-9]{10,12}" 
+          (ionInput)="validatePhoneNumber()"
+          autocomplete="tel"
+          aria-describedby="phone-error"
+          aria-label="Enter your phone number">
+        </ion-input>
+        <ion-text color="danger" *ngIf="phoneInvalid" id="phone-error" class="error-message">
+          Phone number must be 10-12 digits
+        </ion-text>
+      </ion-item>
+
+      <ion-item lines="full" class="input-item" [class.error]="passwordInvalid">
+        <ion-label position="floating">Password</ion-label>
+        <ion-input 
+          [type]="showPassword ? 'text' : 'password'" 
+          [(ngModel)]="password" 
+          name="password" 
+          required 
+          minlength="6"
+          (ionInput)="validatePassword()"
+          autocomplete="new-password"
+          aria-describedby="password-error"
+          aria-label="Enter your password">
+          <ion-icon 
+            [name]="showPassword ? 'eye-off' : 'eye'" 
+            slot="end" 
+            (click)="togglePasswordVisibility()"
+            class="password-toggle"
+            aria-label="Toggle password visibility">
+          </ion-icon>
+        </ion-input>
+        <ion-text color="danger" *ngIf="passwordInvalid" id="password-error" class="error-message">
+          Password must be at least 6 characters
+        </ion-text>
+      </ion-item>
+
+      <ion-item lines="full" class="input-item" [class.error]="confirmPasswordInvalid">
+        <ion-label position="floating">Confirm Password</ion-label>
+        <ion-input 
+          [type]="showConfirmPassword ? 'text' : 'password'" 
+          [(ngModel)]="confirmPassword" 
+          name="confirmPassword" 
+          required 
+          (ionInput)="validateConfirmPassword()"
+          autocomplete="new-password"
+          aria-describedby="confirm-password-error"
+          aria-label="Confirm your password">
+          <ion-icon 
+            [name]="showConfirmPassword ? 'eye-off' : 'eye'" 
+            slot="end" 
+            (click)="toggleConfirmPasswordVisibility()"
+            class="password-toggle"
+            aria-label="Toggle confirm password visibility">
+          </ion-icon>
+        </ion-input>
+        <ion-text color="danger" *ngIf="confirmPasswordInvalid" id="confirm-password-error" class="error-message">
+          Passwords do not match
+        </ion-text>
+      </ion-item>
+
+      <ion-item lines="none" class="stay-logged-in">
+        <ion-checkbox [(ngModel)]="stayLoggedIn" name="stayLoggedIn" color="dark"></ion-checkbox>
+        <ion-label>Stay Logged In</ion-label>
+        <ion-note slot="end" class="tooltip">Keeps you logged in for 30 days</ion-note>
+      </ion-item>
+
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        [disabled]="!signupForm.valid || isLoading" 
+        class="signup-btn"
+        [class.loading]="isLoading">
+        <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+        <span *ngIf="!isLoading">Sign Up</span>
+      </ion-button>
+
+      <ion-text color="danger" *ngIf="signupError" class="error-message signup-error">
+        {{ signupError }}
+        <ion-button fill="clear" (click)="clearError()" slot="end" color="danger" size="small">Dismiss</ion-button>
+      </ion-text>
+
+      <p class="login-text">
+        Already have an account? <a (click)="goToLogin()" role="button" tabindex="0" aria-label="Log in to your account">Log In</a>
+      </p>
+    </form>
+  </div>
+</ion-content>

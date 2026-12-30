@@ -1,0 +1,153 @@
+.custom-tab-bar {
+  --background: rgba(255, 255, 255, 0.2); /* Slightly less transparent glass effect */
+  backdrop-filter: blur(12px) saturate(150%); /* Softer blur for café aesthetic */
+  -webkit-backdrop-filter: blur(12px) saturate(150%); /* Safari support */
+  border-radius: 28px; /* Softer corners to match homepage */
+  margin: 12px 16px;
+  padding: 8px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.05); /* Layered shadow */
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth easing */
+}
+
+.custom-tab-bar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2), 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+ion-tab-button {
+  --color: #6B4E31; /* Homepage’s neutral brown */
+  --color-selected: #a67c00; /* Homepage’s vibrant orange */
+  --ripple-color: rgba(166, 124, 0, 0.3); /* Matching ripple */
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  min-width: 60px;
+  min-height: 60px; /* Larger tap target */
+}
+
+ion-tab-button.tab-selected {
+  background: linear-gradient(145deg, rgba(166, 124, 0, 0.15), rgba(166, 124, 0, 0.05));
+  transform: scale(1.1) translateY(-3px); /* Slight lift and scale */
+  box-shadow: 0 4px 12px rgba(166, 124, 0, 0.4);
+}
+
+.tab-icon {
+  font-size: 28px; /* Consistent with homepage buttons */
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), filter 0.2s ease;
+}
+
+ion-tab-button.tab-selected .tab-icon {
+  transform: translateY(-2px) scale(1.15);
+  filter: brightness(1.2);
+}
+
+ion-tab-button:active .tab-icon {
+  transform: scale(0.95); /* Pressed effect */
+}
+
+ion-label {
+  font-family: 'Lora', serif; /* Homepage’s heading font */
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  margin-top: 4px;
+  color: inherit;
+  transition: color 0.2s ease, opacity 0.3s ease;
+  opacity: 0.8;
+}
+
+ion-tab-button.tab-selected ion-label {
+  opacity: 1;
+  animation: fade-in 0.3s ease;
+}
+
+.tab-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #a67c00; /* Homepage’s primary color */
+  color: #fff;
+  border-radius: 12px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif; /* Homepage’s body font */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: badge-pulse 1.5s infinite;
+}
+
+.tab-button[tab="Logout"]:active .tab-icon {
+  animation: spin 0.3s ease;
+}
+
+ion-tab-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(166, 124, 0, 0.25) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+ion-tab-button.tab-selected::before {
+  opacity: 1;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes badge-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(180deg); }
+}
+
+body.dark .custom-tab-bar {
+  --background: rgba(60, 47, 47, 0.3); /* Darker glass effect */
+  border: 1px solid rgba(139, 94, 60, 0.3);
+}
+
+body.dark ion-tab-button {
+  --color: #d9c2a6; /* Softer orange for dark mode */
+  --color-selected: #d9c2a6;
+  --ripple-color: rgba(139, 94, 60, 0.3);
+}
+
+body.dark ion-tab-button.tab-selected {
+  background: linear-gradient(145deg, rgba(139, 94, 60, 0.2), rgba(139, 94, 60, 0.1));
+}
+
+body.dark .tab-badge {
+  background: #d9c2a6;
+  color: #2c2525;
+}
+
+@media (max-width: 400px) {
+  .custom-tab-bar {
+    border-radius: 24px;
+    margin: 10px 12px;
+    padding: 6px 0;
+  }
+  .tab-icon {
+    font-size: 24px;
+  }
+  ion-label {
+    font-size: 9px;
+  }
+  .tab-badge {
+    padding: 3px 7px;
+    font-size: 0.7rem;
+  }
+}

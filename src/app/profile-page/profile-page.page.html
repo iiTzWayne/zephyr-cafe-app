@@ -1,0 +1,164 @@
+<ion-content [fullscreen]="true" class="coffee-background">
+  <!-- Hidden file input for profile picture upload -->
+  <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;">
+
+  <!-- Coffee-themed top section -->
+  <div class="coffee-area">
+    <div class="header-actions">
+      <ion-button class="back-button" (click)="goToHome()" aria-label="Back to home">
+        <ion-icon name="chevron-back-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Profile picture card -->
+  <ion-card class="profile-card" [class.loading]="isProfilePicLoading">
+    <img [src]="profilePic" alt="Profile Picture" class="profile-img" (error)="handleImageError()">
+    <div class="profile-overlay" (click)="triggerFileInput()" role="button" aria-label="Change profile picture">
+      <ion-icon name="camera-outline" class="overlay-icon"></ion-icon>
+    </div>
+    <div class="profile-ring"></div>
+  </ion-card>
+
+  <!-- Bottom section with user info -->
+  <div class="content-area">
+    <!-- Username -->
+    <div class="username-container">
+      <h1 class="username" *ngIf="!isEditingUsername" (click)="toggleUsernameEdit()" role="button" aria-label="Edit username">
+        {{ username || 'Set your username' }} <ion-icon name="pencil-outline" class="edit-icon"></ion-icon>
+      </h1>
+      <div *ngIf="isEditingUsername" class="username-edit">
+        <ion-input 
+          [(ngModel)]="username" 
+          placeholder="Enter username" 
+          aria-label="Username" 
+          (input)="validateUsername()" 
+          [class.invalid]="usernameError"
+          maxlength="30"
+        ></ion-input>
+        <div class="status-info">
+          <span class="char-count">{{ username.length }}/30</span>
+          <span class="error-message" *ngIf="usernameError">{{ usernameError }}</span>
+        </div>
+        <div class="status-buttons">
+          <ion-button fill="clear" size="small" (click)="saveUsername()" aria-label="Save username">Save</ion-button>
+          <ion-button fill="clear" size="small" (click)="cancelUsernameEdit()" aria-label="Cancel username edit">Cancel</ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status message with live preview -->
+    <div class="status-message" [ngClass]="{'editable': !isStatusEditable}" (click)="toggleStatusEdit()" role="button" aria-label="Edit status message">
+      <span *ngIf="!isStatusEditable">{{ statusMessage || 'Set your status message' }} <ion-icon name="pencil-outline" class="edit-icon"></ion-icon></span>
+      <div *ngIf="isStatusEditable" class="status-edit">
+        <ion-input 
+          [(ngModel)]="statusMessage" 
+          placeholder="Enter your status" 
+          aria-label="Status message" 
+          (input)="validateStatus()" 
+          [class.invalid]="statusError"
+          maxlength="120"
+        ></ion-input>
+        <div class="status-info">
+          <span class="char-count">{{ statusMessage.length }}/120</span>
+          <span class="error-message" *ngIf="statusError">{{ statusError }}</span>
+        </div>
+        <div class="status-preview" *ngIf="statusMessage">Preview: {{ statusMessage }}</div>
+        <div class="status-buttons">
+          <ion-button fill="clear" size="small" (click)="saveStatus()" aria-label="Save status">Save</ion-button>
+          <ion-button fill="clear" size="small" (click)="cancelStatusEdit()" aria-label="Cancel status edit">Cancel</ion-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- User information card -->
+    <ion-card class="user-info-card">
+      <ion-card-header>
+        <ion-card-title>
+          User Information
+          <ion-icon *ngIf="!isEditingContact" name="pencil-outline" class="edit-icon-header" (click)="toggleContactEdit()" role="button" aria-label="Edit contact information"></ion-icon>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ng-container *ngIf="!isEditingContact">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="5" class="label">
+                <ion-icon name="call-outline"></ion-icon> Phone
+              </ion-col>
+              <ion-col size="7" class="value">{{ phoneNum }}</ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="5" class="label">
+                <ion-icon name="mail-outline"></ion-icon> Email
+              </ion-col>
+              <ion-col size="7" class="value">{{ email }}</ion-col>
+            </ion-row>
+          </ion-grid>
+        </ng-container>
+        <ng-container *ngIf="isEditingContact">
+          <ion-grid>
+            <ion-row>
+              <ion-col size="5" class="label">
+                <ion-icon name="call-outline"></ion-icon> Phone
+              </ion-col>
+              <ion-col size="7">
+                <ion-input 
+                  [(ngModel)]="phoneNum" 
+                  placeholder="Enter phone number" 
+                  aria-label="Phone number" 
+                  (input)="validatePhone()"
+                  [class.invalid]="phoneError"
+                ></ion-input>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <ion-col size="5" class="label">
+                <ion-icon name="mail-outline"></ion-icon> Email
+              </ion-col>
+              <ion-col size="7">
+                <ion-input 
+                  [(ngModel)]="email" 
+                  placeholder="Enter email" 
+                  aria-label="Email" 
+                  (input)="validateEmail()"
+                  [class.invalid]="emailError"
+                ></ion-input>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <div class="status-info">
+            <span class="error-message" *ngIf="phoneError">{{ phoneError }}</span>
+            <span class="error-message" *ngIf="emailError">{{ emailError }}</span>
+          </div>
+          <div class="status-buttons contact-buttons">
+            <ion-button fill="clear" size="small" (click)="saveContact()" aria-label="Save contact">Save</ion-button>
+            <ion-button fill="clear" size="small" (click)="cancelContactEdit()" aria-label="Cancel contact edit">Cancel</ion-button>
+          </div>
+        </ng-container>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Settings list -->
+    <ion-card class="settings-card">
+      <ion-card-header>
+        <ion-card-title>Settings</ion-card-title>
+      </ion-card-header>
+      <ion-list lines="none" class="settings-list">
+        <ion-item button (click)="openOrderHistory()" aria-label="View order history">
+          <ion-icon name="time-outline" slot="start"></ion-icon>
+          <ion-label>Order History</ion-label>
+        </ion-item>
+        <ion-item button (click)="toggleDarkMode()" aria-label="Toggle dark mode">
+          <ion-icon name="moon-outline" slot="start"></ion-icon>
+          <ion-label>Dark Mode</ion-label>
+          <ion-toggle slot="end" [(ngModel)]="isDarkMode" aria-label="Toggle dark mode"></ion-toggle>
+        </ion-item>
+        <ion-item button (click)="logout()" class="logout-item" aria-label="Log out">
+          <ion-icon name="log-out-outline" slot="start"></ion-icon>
+          <ion-label>Log Out</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+  </div>
+</ion-content>

@@ -1,0 +1,80 @@
+<ion-content [fullscreen]="true" class="MyBackground">
+  <div class="TopSession" [ngStyle]="{'background-color': dynamicColor}">
+    <ion-grid class="TopSessionContent" style="margin: 0; padding: 0;">
+      <ion-row style="height: 10%; width: 100%; position: absolute; margin: 0;">
+        <ion-col size="3">
+          <ion-button class="BackButton" (click)="BackToHomePage()" aria-label="Back to home">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+        <ion-col size="6"></ion-col>
+        <ion-col size="3">
+          <ion-button class="FavoriteButton" (click)="toggleFavorite()" [ngClass]="{'favorited': selectedProduct?.IsFav}" aria-label="Toggle favorite">
+            <ion-icon [name]="selectedProduct?.IsFav ? 'heart' : 'heart-outline'"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row style="top: 10%; height: 60%; width: 100%; align-items: center; position: absolute;">
+        <img [src]="selectedProduct?.ProductImage" [alt]="selectedProduct?.ProductName" class="ProductImage">
+      </ion-row>
+      <ion-row style="top: 70%; height: 30%; width: 100%; position: absolute; color: white;">
+        <div class="product-details">
+          <h1>RM {{ selectedProduct?.ProductPrice | number:'1.2-2' }}</h1>
+          <h2>{{ selectedProduct?.ProductName }}</h2>
+          <p>{{ selectedProduct?.ProductDescription }}</p>
+        </div>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <div class="MidSession">
+  <div class="product-ingredients">
+    <ion-grid>
+      <ion-row class="ingredients-header">
+        <ion-col size="8">
+          <h1>Ingredients :</h1>
+        </ion-col>
+        <ion-col size="4" class="navigation-buttons">
+          <ion-button class="PrevButton" (click)="scrollCarousel('left')" aria-label="Previous ingredients">
+            <ion-icon name="chevron-back-outline"></ion-icon>
+          </ion-button>
+          <ion-button class="NextButton" (click)="scrollCarousel('right')" aria-label="Next ingredients">
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+      <ion-row class="ingredients-carousel-row">
+        <div class="ingredients-carousel" #carousel>
+          <ion-card class="ingredient-card" *ngFor="let ingredient of selectedProduct?.IngredientList">
+            <img [src]="ingredient.IngredientImage" [alt]="ingredient.IngredientName" class="ingredient-image" />
+            <ion-card-content>
+              <ion-card-title>{{ ingredient.IngredientName }}</ion-card-title>
+            </ion-card-content>
+          </ion-card>
+        </div>
+      </ion-row>
+    </ion-grid>
+  </div>
+</div>
+
+  <div class="QuantitySession">
+    <ion-grid>
+      <ion-row class="quantity-row">
+        <ion-col size="5">
+          <ion-button class="optButton" (click)="MinusQuantity()" aria-label="Decrease quantity">-</ion-button>
+        </ion-col>
+        <ion-col size="2" class="number">
+          <h1>{{ totalQuantity }}</h1>
+        </ion-col>
+        <ion-col size="5">
+          <ion-button class="optButton" (click)="PlusQuantity()" aria-label="Increase quantity">+</ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <ion-button class="ButtonSession" (click)="BuyNow()" aria-label="Add to cart">
+    <ion-icon name="cart-outline"></ion-icon>
+    <span class="ButtonText">Add to Order</span>
+  </ion-button>
+</ion-content>

@@ -1,0 +1,232 @@
+<ion-content class="coffee-background" [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">
+      <ion-img src="/assets/ShopLogo.png" alt="Zephyr Café Logo" class="logo-animation"></ion-img>
+    </div>
+    <h1 class="header-title">Zephyr Café</h1>
+    <div class="header-actions">
+      <ion-button class="profile-button" fill="clear" (click)="goToProfile()" aria-label="View profile">
+        <ion-icon name="person-outline" slot="icon-only"></ion-icon>
+      </ion-button> 
+    </div>
+  </div>
+
+  <!-- BANNER SLIDER -->
+  <swiper-container
+    class="banner-slider"
+    slides-per-view="1"
+    space-between="0"
+    pagination="true"
+    pagination-clickable="true"
+    autoplay-delay="3500"
+    autoplay-disable-on-interaction="false"
+    loop="true"
+    effect="slide"
+    speed="800"
+    aria-label="Featured café promotions"
+    aria-live="polite"
+    role="region"
+    pause-on-mouse-enter="true">
+    <swiper-slide (click)="navigateToCategory('Coffee')">
+      <div class="banner-content">
+        <div class="banner-image-wrap">
+          <div class="banner-gradient"></div>
+        </div>
+        <div class="banner-text-overlay">
+          <div class="special-offer-badge">
+            <ion-icon name="cafe-outline" class="badge-icon"></ion-icon>
+            <span class="offer-title">Limited Offer</span>
+            <span class="offer-discount">15% Off</span>
+          </div>
+          <h2 class="banner-title">Ethiopian Bliss</h2>
+          <p class="banner-text">Fruity notes, bold flavor.</p>
+          <ion-button class="banner-button" (click)="navigateToCategory('Coffee'); $event.stopPropagation()" aria-label="Order Ethiopian Bliss coffee">Shop Now</ion-button>
+        </div>
+        <div class="product-showcase">
+          <img src="/assets/CoffeeImage.png" alt="Ethiopian Bliss coffee" class="product-image zoom-effect" loading="lazy">
+          <div class="steam-animation-container">
+            <div class="steam-particle"></div>
+            <div class="steam-particle steam-particle-2"></div>
+            <div class="steam-particle steam-particle-3"></div>
+          </div>
+        </div>
+      </div>
+    </swiper-slide>
+    <swiper-slide (click)="navigateToCategory('Pastries')">
+      <div class="banner-content">
+        <div class="banner-image-wrap">
+          <div class="banner-gradient"></div>
+        </div>
+        <div class="banner-text-overlay">
+          <div class="special-offer-badge">
+            <ion-icon name="cafe-outline" class="badge-icon"></ion-icon>
+            <span class="offer-title">Special Deal</span>
+            <span class="offer-discount">50% Off 2nd</span>
+          </div>
+          <h2 class="banner-title">Artisanal Pastries</h2>
+          <p class="banner-text">Fresh croissants daily.</p>
+          <ion-button class="banner-button" (click)="navigateToCategory('Pastries'); $event.stopPropagation()" aria-label="Claim pastry offer">Claim Offer</ion-button>
+        </div>
+        <div class="product-showcase">
+          <img src="/assets/Croissants.png" alt="Artisanal croissants" class="product-image zoom-effect" loading="lazy">
+          <div class="steam-animation-container">
+            <div class="steam-particle"></div>
+            <div class="steam-particle steam-particle-2"></div>
+            <div class="steam-particle steam-particle-3"></div>
+          </div>
+        </div>
+      </div>
+    </swiper-slide>
+    <swiper-slide (click)="navigateToCategory('Coffee Bean')">
+      <div class="banner-content">
+        <div class="banner-image-wrap">
+          <div class="banner-gradient"></div>
+        </div>
+        <div class="banner-text-overlay">
+          <div class="special-offer-badge">
+            <ion-icon name="cafe-outline" class="badge-icon"></ion-icon>
+            <span class="offer-title">New Arrival</span>
+            <span class="offer-discount">Try Now</span>
+          </div>
+          <h2 class="banner-title">Signature Beans</h2>
+          <p class="banner-text">Rich aroma for brewing.</p>
+          <ion-button class="banner-button" (click)="navigateToCategory('Coffee Bean'); $event.stopPropagation()" aria-label="Shop signature roasted beans">Shop Beans</ion-button>
+        </div>
+        <div class="product-showcase">
+          <img src="/assets/532Blend.png" alt="Signature roasted beans" class="product-image zoom-effect" loading="lazy">
+          <div class="steam-animation-container">
+            <div class="steam-particle"></div>
+            <div class="steam-particle steam-particle-2"></div>
+            <div class="steam-particle steam-particle-3"></div>
+          </div>
+        </div>
+      </div>
+    </swiper-slide>
+  </swiper-container>
+
+  <!-- Rest of the content (search bar, categories, product list, FAB) remains unchanged -->
+  <ion-searchbar placeholder="Search coffee, pastries, or more..." 
+                 (ionInput)="searchProducts($event)"
+                 [debounce]="300"
+                 showClearButton="focus"
+                 showCancelButton="focus"
+                 aria-label="Search menu items"
+                 class="search-bar">
+  </ion-searchbar>
+  <ion-spinner *ngIf="isSearching" name="crescent" color="primary"></ion-spinner>
+  <ion-list class="search-suggestions" *ngIf="searchSuggestions.length > 0">
+    <ion-item *ngFor="let suggestion of searchSuggestions; trackBy: trackById" 
+              (click)="selectSuggestion(suggestion)"
+              class="suggestion-item">
+      {{ suggestion }}
+    </ion-item>
+  </ion-list>
+
+  <div class="category-row">
+    <ion-chip *ngFor="let category of categories; trackBy: trackById" 
+              [class.active-category]="category.active" 
+              (click)="selectCategory(category.name)"
+              [attr.aria-label]="category.name + ' category'"
+              [attr.aria-selected]="category.active"
+              class="tilt-chip">
+      {{ category.name }}
+    </ion-chip>
+  </div>
+
+  <h2 id="recommended-title" class="section-title" *ngIf="recommendedProducts.length > 0">Recommended for You</h2>
+  <div class="recommended-grid" *ngIf="recommendedProducts.length > 0" role="region" aria-labelledby="recommended-title">
+    <div *ngFor="let item of recommendedProducts; trackBy: trackById" (click)="ProductDetails(item.Id)"
+         class="product-card recommended-card" 
+         [attr.aria-label]="'View details for ' + item.ProductName">
+      <div class="product-image-wrap steam-effect" [style.background]="item.BackgroundColor">
+        <img [src]="item.ProductImage" 
+             alt="{{item.ProductName}}" 
+             class="circle-image zoom-effect"
+             loading="lazy">
+        <div class="product-overlay">
+          <ion-icon name="eye-outline" class="view-details-icon"></ion-icon>
+        </div>
+        <div class="coffee-bean-animation"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">{{ item.ProductName }}</h3>
+        <p class="product-desc">{{ item.ProductDescription }}</p>
+        <div class="product-meta">
+          <span class="price">RM {{ item.ProductPrice | number:'1.2-2' }}</span>
+          <div class="action-buttons">
+            <ion-button fill="clear" 
+                        class="fav-btn" 
+                        [attr.aria-label]="item.IsFav ? 'Remove ' + item.ProductName + ' from favorites' : 'Add ' + item.ProductName + ' to favorites'"
+                        (click)="toggleFavorite(item.Id); $event.stopPropagation()">
+              <ion-icon name="{{ item.IsFav ? 'heart' : 'heart-outline' }}" slot="icon-only" class="latte-swirl"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" 
+                        class="quick-add-btn" 
+                        *ngIf="item.inCart === 0"
+                        [attr.aria-label]="'Add ' + item.ProductName + ' to cart'"
+                        (click)="quickAddToCart(item.Id); $event.stopPropagation()">
+              <ion-icon name="add-circle-outline" slot="icon-only" class="latte-swirl"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p *ngIf="!isLoading && recommendedProducts.length === 0" class="empty-state">No recommendations yet. Favorite some items to get started!</p>
+
+  <h2 id="menu-title" class="section-title">Our Menu</h2>
+  <div class="skeleton-grid" *ngIf="isLoading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3,4]"></div>
+  </div>
+  <div class="product-grid" *ngIf="!isLoading" role="region" aria-labelledby="menu-title">
+    <div *ngFor="let item of filteredProductList; trackBy: trackById" (click)="ProductDetails(item.Id)"
+         class="product-card" 
+         [attr.aria-label]="'View details for ' + item.ProductName">
+      <div class="product-image-wrap steam-effect" [style.background]="item.BackgroundColor">
+        <img [src]="item.ProductImage" 
+             alt="{{item.ProductName}}" 
+             class="circle-image zoom-effect"
+             loading="lazy">
+        <div class="product-overlay">
+          <ion-icon name="eye-outline" class="view-details-icon"></ion-icon>
+        </div>
+        <div class="coffee-bean-animation"></div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">{{ item.ProductName }}</h3>
+        <p class="product-desc">{{ item.ProductDescription }}</p>
+        <div class="product-meta">
+          <span class="price">RM {{ item.ProductPrice | number:'1.2-2' }}</span>
+          <div class="action-buttons">
+            <ion-button fill="clear" 
+                        class="fav-btn" 
+                        [attr.aria-label]="item.IsFav ? 'Remove ' + item.ProductName + ' from favorites' : 'Add ' + item.ProductName + ' to favorites'"
+                        (click)="toggleFavorite(item.Id); $event.stopPropagation()">
+              <ion-icon name="{{ item.IsFav ? 'heart' : 'heart-outline' }}" slot="icon-only" class="latte-swirl"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" 
+                        class="quick-add-btn" 
+                        *ngIf="item.inCart === 0"
+                        [attr.aria-label]="'Add ' + item.ProductName + ' to cart'"
+                        (click)="quickAddToCart(item.Id); $event.stopPropagation()">
+              <ion-icon name="add-circle-outline" slot="icon-only" class="latte-swirl"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p *ngIf="!isLoading && filteredProductList.length === 0" class="empty-state">No items found. Try a different search or category!</p>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="goToCart()" aria-label="View cart" class="fab-pulse" [ngClass]="{'cart-filled': cartItemCount > 0}">
+      <ion-icon name="cart-outline" class="fab-icon"></ion-icon>
+    </ion-fab-button>
+    <ion-badge class="fab-badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</ion-badge>
+  </ion-fab>
+</ion-content>

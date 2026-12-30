@@ -1,0 +1,7 @@
+{
+  "name": "ionic-ecommerce-assignment",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

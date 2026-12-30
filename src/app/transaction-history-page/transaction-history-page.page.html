@@ -1,0 +1,103 @@
+<ion-content class="coffee-background" [fullscreen]="true" (ionRefresh)="doRefresh($event)">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">
+      <ion-img src="/assets/ShopLogo.png" alt="Zephyr Café Logo" class="logo-animation"></ion-img>
+    </div>
+    <h1 class="header-title">Transaction History</h1>
+    <ion-button class="profile-button" fill="clear" (click)="goToProfile()" aria-label="View profile">
+      <ion-icon name="person-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <ion-searchbar [(ngModel)]="searchQuery" (ionInput)="searchTransactions()" placeholder="Search by date or product" aria-label="Search transactions"></ion-searchbar>
+  </div>
+
+  <!-- SUMMARY STATS -->
+  <div class="summary-stats" *ngIf="transactions.length > 0 && !searchQuery">
+    <p>Total Spent: RM {{ totalSpent | number:'1.2-2' }}</p>
+    <p>Orders: {{ transactions.length }}</p>
+    <p *ngIf="totalPoints > 0">Points Earned: {{ totalPoints }}</p>
+  </div>
+
+  <!-- FILTER/SORT BAR -->
+  <div class="filter-bar" [ngClass]="{'collapsed': isFilterCollapsed}">
+    <ion-button fill="clear" class="filter-toggle" (click)="toggleFilterBar()" aria-label="Toggle filter bar">
+      <ion-icon name="filter-outline"></ion-icon>
+    </ion-button>
+    <div class="filter-content" *ngIf="!isFilterCollapsed">
+      <ion-segment [(ngModel)]="filterType" (ionChange)="applyFilter()" aria-label="Filter transactions">
+        <ion-segment-button value="all" aria-label="Show all transactions">
+          <ion-label>All</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="completed" aria-label="Show completed transactions">
+          <ion-label>Completed</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="pending" aria-label="Show pending transactions">
+          <ion-label>Pending</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+      <ion-button fill="clear" class="sort-button" (click)="toggleSort()" aria-label="Sort transactions by date">
+        <ion-icon name="swap-vertical-outline"></ion-icon>
+        <span>{{ sortOrder === 'desc' ? 'Newest' : 'Oldest' }}</span>
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- LOADING/ERROR STATE -->
+  <div class="loading-state" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Loading transactions...</p>
+  </div>
+  <div class="error-state" *ngIf="loadError">
+    <p>{{ errorMessage }}</p>
+    <ion-button fill="outline" (click)="retryLoad()" aria-label="Retry loading transactions">Retry</ion-button>
+  </div>
+
+  <!-- TRANSACTION LIST -->
+  <div class="transaction-list" *ngIf="!isLoading && !loadError">
+    <div *ngFor="let transaction of filteredTransactions; let i = index" class="transaction-card" [ngClass]="{'recent': i === 0}" [attr.aria-expanded]="expandedTransaction === transaction.id">
+      <div class="transaction-header" (click)="toggleExpand(transaction.id)" role="button" tabindex="0" (keydown)="handleKey($event, transaction.id)" [attr.aria-label]="'Toggle transaction details for ' + (transaction.date | date:'medium')">
+        <div class="transaction-info">
+          <h3 class="transaction-date">{{ transaction.date | date:'medium' }}</h3>
+          <p class="transaction-total">Total: RM {{ transaction.total | number:'1.2-2' }}</p>
+          <span class="status-badge" [ngClass]="{'completed': transaction.status === 'Completed', 'pending': transaction.status === 'Pending'}">{{ transaction.status }}</span>
+          <p class="transaction-points" *ngIf="transaction.points > 0">+{{ transaction.points }} Points</p>
+        </div>
+        <ion-icon name="{{ expandedTransaction === transaction.id ? 'chevron-up' : 'chevron-down' }}" class="expand-icon"></ion-icon>
+      </div>
+      <div class="transaction-details" *ngIf="expandedTransaction === transaction.id" @expandCollapse>
+        <div *ngFor="let item of transaction.items" class="transaction-item">
+          <img [src]="item.ProductImage" alt="{{item.ProductName}}" class="item-image" loading="lazy">
+          <div class="item-info">
+            <h4>{{ item.ProductName }}</h4>
+            <p>Quantity: {{ item.ProductQuantity }}</p>
+            <p>Price: RM {{ item.ProductPrice | number:'1.2-2' }}</p>
+            <p>Subtotal: RM {{ item.ProductPrice * item.ProductQuantity | number:'1.2-2' }}</p>
+          </div>
+        </div>
+        <div class="transaction-actions">
+          <ion-button *ngIf="transaction.status === 'Completed'" fill="outline" class="reorder-button" (click)="reorder(transaction)" aria-label="Reorder transaction">
+            <ion-icon name="refresh-outline" slot="start"></ion-icon>
+            Reorder
+          </ion-button>
+          <ion-button fill="clear" class="share-button" (click)="shareReceipt(transaction)" aria-label="Share receipt">
+            <ion-icon name="share-outline" slot="start"></ion-icon>
+            Share Receipt
+          </ion-button>
+        </div>
+      </div>
+    </div>
+    <p *ngIf="filteredTransactions.length === 0 && searchQuery" class="no-transactions">No transactions match your search.</p>
+    <p *ngIf="filteredTransactions.length === 0 && !searchQuery" class="no-transactions">
+      No transactions yet. <a href="#" (click)="goToHome($event)">Start shopping now!</a>
+    </p>
+  </div>
+
+  <!-- PULL TO REFRESH -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+</ion-content>

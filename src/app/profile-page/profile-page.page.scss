@@ -1,0 +1,522 @@
+.coffee-background {
+  --ion-background-color: #f8f1e9;
+  background: url('/assets/coffee-beans-bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  padding: 24px;
+  font-family: 'Inter', sans-serif;
+  color: #2b1e16;
+}
+
+.coffee-area {
+  position: absolute;
+  width: 100%;
+  height: 32vh;
+  background: linear-gradient(135deg, #5c4033 0%, #b08900 100%);
+  border-bottom-right-radius: 48px;
+  border-bottom-left-radius: 48px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: background 0.4s ease;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.back-button, .header-actions ion-button {
+  --background: rgba(255, 255, 255, 0.25);
+  --color: #fff;
+  --border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.back-button:hover, .header-actions ion-button:hover {
+  --background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.08);
+}
+
+.profile-card {
+  position: absolute;
+  top: 16vh;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  width: 170px;
+  height: 170px;
+  border: 8px solid #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  background: #fff9ec;
+  overflow: hidden;
+  z-index: 10;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.profile-card:hover {
+  transform: translateX(-50%) scale(1.06);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+}
+
+.profile-ring {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  border-radius: 50%;
+  border: 2px solid rgba(176, 137, 0, 0.3);
+  box-shadow: 0 0 15px rgba(176, 137, 0, 0.5);
+  z-index: -1;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.profile-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+}
+
+.profile-card:hover .profile-overlay {
+  opacity: 1;
+}
+
+.overlay-icon {
+  font-size: 32px;
+  color: #fff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.profile-card.loading {
+  background: linear-gradient(90deg, #fff9ec 25%, #f0f0f0 50%, #fff9ec 75%);
+  background-size: 200% 100%;
+  animation: loading 1.2s ease infinite;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.profile-card.loading .profile-img {
+  opacity: 0;
+}
+
+.content-area {
+  position: absolute;
+  top: 30vh;
+  width: 100%;
+  height: 70vh;
+  background: #fff;
+  padding: 80px 24px 24px;
+  border-top-left-radius: 48px;
+  border-top-right-radius: 48px;
+  box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.12);
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  animation: slideUp 0.6s ease-out;
+}
+
+.username-container {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.username {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2b1e16;
+  margin: 0;
+  letter-spacing: -0.6px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.username:hover {
+  color: #b08900;
+  transform: translateY(-1px);
+}
+
+.username-edit {
+  max-width: 85%;
+  margin: 0 auto;
+}
+
+.username-edit ion-input {
+  --background: rgba(248, 241, 233, 0.4);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --border-radius: 24px;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  backdrop-filter: blur(12px);
+  text-align: center;
+  border: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.username-edit ion-input.invalid {
+  border-color: #d32f2f;
+}
+
+.status-message {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: #5c4033;
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: rgba(248, 241, 233, 0.4);
+  backdrop-filter: blur(12px);
+  max-width: 85%;
+  margin: 0 auto 24px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.status-message.editable:hover {
+  background: rgba(248, 241, 233, 0.5);
+  transform: translateY(-2px);
+}
+
+.status-preview {
+  text-align: center;
+  font-size: 14px;
+  color: #5c4033;
+  margin: 8px 0;
+  opacity: 0.8;
+}
+
+.edit-icon {
+  font-size: 16px;
+  margin-left: 10px;
+  color: #b08900;
+  transition: color 0.3s ease;
+}
+
+.edit-icon:hover {
+  color: #8a6700;
+}
+
+.edit-icon-header {
+  font-size: 20px;
+  margin-left: 12px;
+  color: #b08900;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.edit-icon-header:hover {
+  color: #8a6700;
+}
+
+.status-edit ion-input {
+  --background: rgba(248, 241, 233, 0.4);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --border-radius: 24px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  backdrop-filter: blur(12px);
+  border: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.status-edit ion-input.invalid {
+  border-color: #d32f2f;
+}
+
+.status-info {
+  text-align: right;
+  font-size: 13px;
+  color: #5c4033;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-count {
+  opacity: 0.8;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-size: 12px;
+}
+
+.status-buttons, .contact-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.status-buttons ion-button, .contact-buttons ion-button {
+  --color: #b08900;
+  --border-radius: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.status-buttons ion-button:hover, .contact-buttons ion-button:hover {
+  --background: rgba(176, 137, 0, 0.1);
+}
+
+.status-buttons ion-button:active, .contact-buttons ion-button:active {
+  transform: scale(0.95);
+}
+
+.user-info-card, .settings-card {
+  border-radius: 24px;
+  margin: 0 0 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  background: rgba(248, 241, 233, 0.4);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease;
+}
+
+.user-info-card:hover, .settings-card:hover {
+  transform: translateY(-4px);
+}
+
+.user-info-card ion-card-title, .settings-card ion-card-title {
+  font-size: 20px;
+  color: #2b1e16;
+  padding-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #5c4033;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.value {
+  font-size: 16px;
+  font-weight: 400;
+  color: #2b1e16;
+  text-align: right;
+}
+
+ion-input {
+  --color: #2b1e16;
+  --border-radius: 16px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+ion-input.invalid {
+  --border-color: #d32f2f;
+  border: 1px solid #d32f2f;
+}
+
+.settings-list {
+  padding: 0;
+}
+
+ion-item {
+  --background: transparent;
+  --border-radius: 16px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  transition: all 0.3s ease;
+}
+
+ion-item:hover {
+  --background: rgba(92, 64, 51, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+ion-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2b1e16;
+}
+
+.logout-item {
+  --color: #d32f2f;
+}
+
+ion-toggle {
+  --background-checked: #b08900;
+  --handle-background-checked: #fff;
+  --background: #d1d1d1;
+  --handle-background: #fff;
+}
+
+/* Animations */
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: 0 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(176, 137, 0, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(176, 137, 0, 0.6); }
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+  .coffee-area {
+    height: 40vh;
+    padding: 16px;
+  }
+
+  .content-area {
+    top: 28vh;
+    padding: 70px 20px 20px;
+  }
+
+  .profile-card {
+    width: 150px;
+    height: 150px;
+    top: 15vh;
+  }
+
+  .username {
+    font-size: 28px;
+  }
+
+  .username-edit ion-input {
+    font-size: 22px;
+  }
+
+  .status-message {
+    font-size: 15px;
+    padding: 10px 16px;
+    max-width: 90%;
+  }
+}
+
+@media (min-width: 768px) {
+  .coffee-area {
+    padding: 24px;
+    height: 36vh;
+  }
+
+  .profile-card {
+    width: 190px;
+    height: 190px;
+    top: 22vh;
+  }
+
+  .content-area {
+    top: 34vh;
+    padding: 90px 32px 32px;
+  }
+}
+
+/* Dark mode */
+body.dark {
+  .coffee-background {
+    --ion-background-color: #1f140e;
+  }
+
+  .coffee-area {
+    background: linear-gradient(135deg, #2f2219 0%, #8a6700 100%);
+  }
+
+  .content-area {
+    background: #181818;
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .username, .label, .value, ion-label, ion-card-title {
+    color: #f7f7f7;
+  }
+
+  .status-message {
+    background: rgba(255, 255, 255, 0.1);
+    color: #d7c9b8;
+  }
+
+  .status-message.editable:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .edit-icon, .edit-icon-header {
+    color: #d7c9b8;
+  }
+
+  .edit-icon:hover, .edit-icon-header:hover {
+    color: #b08900;
+  }
+
+  .status-edit ion-input, .username-edit ion-input, ion-input {
+    --background: rgba(255, 255, 255, 0.1);
+    --color: #f7f7f7;
+  }
+
+  .status-info {
+    color: #d7c9b8;
+  }
+
+  .error-message {
+    color: #ff6b6b;
+  }
+
+  .user-info-card, .settings-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .profile-card {
+    border-color: #2a2a2a;
+    background: #2f2219;
+  }
+
+  .profile-card.loading {
+    background: linear-gradient(90deg, #2f2219 25%, #3f2f22 50%, #2f2219 75%);
+  }
+
+  ion-item:hover {
+    --background: rgba(255, 255, 255, 0.06);
+  }
+
+  ion-input {
+    --color: #f7f7f7;
+  }
+
+  ion-input.invalid {
+    --border-color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+  }
+}
